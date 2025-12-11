@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de API REST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .delete { background: #dc3545; color: white; }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+        textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+        .response {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            margin-top: 15px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔌 Teste de API REST</h1>
+            <p style="color: #666;">
+                Interface para testar os endpoints da API
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>📚 Endpoints Disponíveis</h2>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <strong>/api.php/produtos</strong>
+                <p style="margin-top: 10px; color: #666;">Listar todos os produtos (com paginação)</p>
+                <button class="btn btn-small" onclick="testEndpoint('GET', '/api.php/produtos')">Testar</button>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <strong>/api.php/produtos/{id}</strong>
+                <p style="margin-top: 10px; color: #666;">Obter produto específico</p>
+                <input type="number" id="getProdutoId" placeholder="ID do produto" style="width: 200px; margin-top: 10px;">
+                <button class="btn btn-small" onclick="testGetProduto()">Testar</button>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <strong>/api.php/produtos</strong>
+                <p style="margin-top: 10px; color: #666;">Criar novo produto</p>
+                <button class="btn btn-small" onclick="showCreateForm()">Testar</button>
+            </div>
+
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <strong>/api.php/produtos/{id}</strong>
+                <p style="margin-top: 10px; color: #666;">Atualizar produto</p>
+                <button class="btn btn-small" onclick="showUpdateForm()">Testar</button>
+            </div>
+
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <strong>/api.php/produtos/{id}</strong>
+                <p style="margin-top: 10px; color: #666;">Deletar produto</p>
+                <input type="number" id="deleteProdutoId" placeholder="ID do produto" style="width: 200px; margin-top: 10px;">
+                <button class="btn btn-small" onclick="testDeleteProduto()">Testar</button>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <strong>/api.php/usuarios</strong>
+                <p style="margin-top: 10px; color: #666;">Listar todos os usuários</p>
+                <button class="btn btn-small" onclick="testEndpoint('GET', '/api.php/usuarios')">Testar</button>
+            </div>
+        </div>
+
+        <!-- Formulário de Criar Produto -->
+        <div class="card" id="createForm" style="display: none;">
+            <h2>➕ Criar Novo Produto</h2>
+            <div class="form-group">
+                <label>Nome:</label>
+                <input type="text" id="createNome" placeholder="Nome do produto">
+            </div>
+            <div class="form-group">
+                <label>Descrição:</label>
+                <textarea id="createDescricao" placeholder="Descrição do produto"></textarea>
+            </div>
+            <div class="grid">
+                <div class="form-group">
+                    <label>Preço:</label>
+                    <input type="number" id="createPreco" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Estoque:</label>
+                    <input type="number" id="createEstoque" placeholder="0">
+                </div>
+            </div>
+            <button class="btn" onclick="createProduto()">Criar Produto</button>
+            <button class="btn" onclick="hideCreateForm()">Cancelar</button>
+        </div>
+
+        <!-- Formulário de Atualizar Produto -->
+        <div class="card" id="updateForm" style="display: none;">
+            <h2>✏️ Atualizar Produto</h2>
+            <div class="form-group">
+                <label>ID do Produto:</label>
+                <input type="number" id="updateId" placeholder="ID">
+            </div>
+            <div class="form-group">
+                <label>Nome:</label>
+                <input type="text" id="updateNome" placeholder="Novo nome (opcional)">
+            </div>
+            <div class="form-group">
+                <label>Descrição:</label>
+                <textarea id="updateDescricao" placeholder="Nova descrição (opcional)"></textarea>
+            </div>
+            <div class="grid">
+                <div class="form-group">
+                    <label>Preço:</label>
+                    <input type="number" id="updatePreco" step="0.01" placeholder="Novo preço (opcional)">
+                </div>
+                <div class="form-group">
+                    <label>Estoque:</label>
+                    <input type="number" id="updateEstoque" placeholder="Novo estoque (opcional)">
+                </div>
+            </div>
+            <button class="btn" onclick="updateProduto()">Atualizar Produto</button>
+            <button class="btn" onclick="hideUpdateForm()">Cancelar</button>
+        </div>
+
+        <!-- Resposta da API -->
+        <div class="card">
+            <h2>📡 Resposta da API</h2>
+            <div id="loading" style="display: none; text-align: center; padding: 20px;">
+                <p>⏳ Carregando...</p>
+            </div>
+            <div class="response" id="response">Nenhuma requisição feita ainda.</div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <a href="index.php" class="btn">← Voltar para Início</a>
+            <a href="exemplo-crud.php" class="btn">📦 Exemplo CRUD</a>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        async function testEndpoint(method, endpoint, body = null) {
+            showLoading();
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(API_BASE + endpoint, options);
+                const data = await response.json();
+                
+                showResponse({
+                    status: response.status,
+                    statusText: response.statusText,
+                    data: data
+                });
+            } catch (error) {
+                showResponse({
+                    error: error.message
+                });
+            }
+        }
+
+        function testGetProduto() {
+            const id = document.getElementById('getProdutoId').value;
+            if (!id) {
+                alert('Por favor, informe o ID do produto');
+                return;
+            }
+            testEndpoint('GET', `/api.php/produtos/${id}`);
+        }
+
+        function testDeleteProduto() {
+            const id = document.getElementById('deleteProdutoId').value;
+            if (!id) {
+                alert('Por favor, informe o ID do produto');
+                return;
+            }
+            if (confirm('Tem certeza que deseja deletar este produto?')) {
+                testEndpoint('DELETE', `/api.php/produtos/${id}`);
+            }
+        }
+
+        function showCreateForm() {
+            document.getElementById('createForm').style.display = 'block';
+            document.getElementById('createForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideCreateForm() {
+            document.getElementById('createForm').style.display = 'none';
+        }
+
+        function createProduto() {
+            const nome = document.getElementById('createNome').value;
+            const descricao = document.getElementById('createDescricao').value;
+            const preco = document.getElementById('createPreco').value;
+            const estoque = document.getElementById('createEstoque').value;
+
+            if (!nome || !preco) {
+                alert('Nome e preço são obrigatórios');
+                return;
+            }
+
+            const body = {
+                nome: nome,
+                descricao: descricao,
+                preco: parseFloat(preco),
+                estoque: parseInt(estoque) || 0,
+                ativo: 1
+            };
+
+            testEndpoint('POST', '/api.php/produtos', body);
+            hideCreateForm();
+        }
+
+        function showUpdateForm() {
+            document.getElementById('updateForm').style.display = 'block';
+            document.getElementById('updateForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideUpdateForm() {
+            document.getElementById('updateForm').style.display = 'none';
+        }
+
+        function updateProduto() {
+            const id = document.getElementById('updateId').value;
+            if (!id) {
+                alert('Por favor, informe o ID do produto');
+                return;
+            }
+
+            const body = {};
+            
+            const nome = document.getElementById('updateNome').value;
+            if (nome) body.nome = nome;
+            
+            const descricao = document.getElementById('updateDescricao').value;
+            if (descricao) body.descricao = descricao;
+            
+            const preco = document.getElementById('updatePreco').value;
+            if (preco) body.preco = parseFloat(preco);
+            
+            const estoque = document.getElementById('updateEstoque').value;
+            if (estoque) body.estoque = parseInt(estoque);
+
+            if (Object.keys(body).length === 0) {
+                alert('Informe pelo menos um campo para atualizar');
+                return;
+            }
+
+            testEndpoint('PUT', `/api.php/produtos/${id}`, body);
+            hideUpdateForm();
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('response').style.display = 'none';
+        }
+
+        function showResponse(data) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('response').style.display = 'block';
+            document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+            document.getElementById('response').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+

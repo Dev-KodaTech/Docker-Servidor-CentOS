@@ -1,0 +1,235 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║          🐳 SERVIDOR CENTOS - GUIA RÁPIDO DE USO                         ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PASSO 1: INICIAR O AMBIENTE                                              │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    Escolha uma das opções:
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Opção A: Script Automático (Recomendado)                          │
+    │  $ ./start.sh                                                       │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Opção B: Docker Compose                                            │
+    │  $ docker-compose build                                             │
+    │  $ docker-compose up -d                                             │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Opção C: Makefile                                                  │
+    │  $ make install                                                     │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PASSO 2: ACESSAR OS SERVIÇOS                                             │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  🌐 Aplicação Web                                                   │
+    │  http://localhost:8080                                              │
+    │                                                                     │
+    │  📄 PHP Info                                                        │
+    │  http://localhost:8080/phpinfo.php                                  │
+    │                                                                     │
+    │  📦 Exemplo CRUD                                                    │
+    │  http://localhost:8080/exemplo-crud.php                             │
+    │                                                                     │
+    │  🔌 Teste de API                                                    │
+    │  http://localhost:8080/test-api.html                                │
+    │                                                                     │
+    │  🗄️ phpMyAdmin                                                      │
+    │  http://localhost:8081                                              │
+    │  Usuário: root                                                      │
+    │  Senha: root_password                                               │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PASSO 3: DESENVOLVER SUA APLICAÇÃO                                       │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Adicionar arquivos PHP                                             │
+    │  $ echo "<?php echo 'Hello'; ?>" > www/meu-arquivo.php              │
+    │  Acessar: http://localhost:8080/meu-arquivo.php                     │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Conectar ao banco de dados                                         │
+    │  <?php                                                              │
+    │  require_once 'config.php';                                         │
+    │  $db = Database::getInstance();                                     │
+    │  $dados = $db->select("SELECT * FROM produtos");                    │
+    │  ?>                                                                 │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Usar a API REST                                                    │
+    │  GET    /api.php/produtos           - Listar                        │
+    │  GET    /api.php/produtos/{id}      - Obter                         │
+    │  POST   /api.php/produtos           - Criar                         │
+    │  PUT    /api.php/produtos/{id}      - Atualizar                     │
+    │  DELETE /api.php/produtos/{id}      - Deletar                       │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  COMANDOS ÚTEIS                                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Gerenciamento                                                      │
+    │  $ ./start.sh              Iniciar ambiente                         │
+    │  $ ./stop.sh               Parar ambiente                           │
+    │  $ make restart            Reiniciar                                │
+    │  $ make status             Ver status                               │
+    │  $ make logs               Ver logs                                 │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Acesso aos Containers                                              │
+    │  $ make shell              Acessar CentOS                           │
+    │  $ make shell-mysql        Acessar MySQL                            │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Backup e Restore                                                   │
+    │  $ make backup             Fazer backup                             │
+    │  $ make restore FILE=...   Restaurar backup                         │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Testes                                                             │
+    │  $ make test               Testar todos os serviços                 │
+    │  $ curl http://localhost:8080/api.php/produtos                      │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Ajuda                                                              │
+    │  $ make help               Ver todos os comandos                    │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  CREDENCIAIS                                                              │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  MySQL Root                                                         │
+    │  Usuário: root                                                      │
+    │  Senha: root_password                                               │
+    │                                                                     │
+    │  MySQL Aplicação                                                    │
+    │  Usuário: app_user                                                  │
+    │  Senha: app_password                                                │
+    │  Database: app_database                                             │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  ESTRUTURA DE ARQUIVOS                                                    │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    Servidor-Centos/
+    ├── 📄 dockerfile                    Imagem CentOS + Apache + PHP
+    ├── 📄 docker-compose.yml            Orquestração dos containers
+    │
+    ├── 🔧 start.sh                      Script de inicialização
+    ├── 🔧 stop.sh                       Script para parar
+    ├── 🔧 publish.sh                    Publicar no Docker Hub
+    ├── 🔧 Makefile                      Comandos make
+    │
+    ├── 📚 README.md                     Documentação completa
+    ├── 📚 QUICKSTART.md                 Guia rápido
+    ├── 📚 PRIMEIRA_EXECUCAO.md          Guia passo a passo
+    ├── 📚 DOCKERHUB.md                  Como publicar
+    ├── 📚 ESTRUTURA.md                  Estrutura do projeto
+    ├── 📚 RESUMO.md                     Resumo visual
+    │
+    ├── 🌐 www/                          Aplicação web
+    │   ├── index.php                    Página inicial
+    │   ├── phpinfo.php                  Info do PHP
+    │   ├── config.php                   Classe Database
+    │   ├── exemplo-crud.php             Exemplo CRUD
+    │   ├── api.php                      API REST
+    │   └── test-api.html                Teste de API
+    │
+    ├── 🗄️ mysql/                        Configurações MySQL
+    │   ├── config/custom.cnf            Configurações
+    │   └── init/01-init.sql             Inicialização
+    │
+    └── 📝 logs/                         Logs
+        └── apache/                      Logs do Apache
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PROBLEMAS COMUNS                                                         │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Porta já em uso                                                    │
+    │  Solução: Alterar porta no docker-compose.yml                       │
+    │  ports:                                                             │
+    │    - "9080:80"  # Mudar de 8080 para 9080                           │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Container não inicia                                               │
+    │  Solução:                                                           │
+    │  $ docker-compose logs                                              │
+    │  $ docker-compose down -v                                           │
+    │  $ docker-compose build --no-cache                                  │
+    │  $ docker-compose up -d                                             │
+    └─────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │  Erro de permissão                                                  │
+    │  Solução:                                                           │
+    │  $ chmod -R 755 www/                                                │
+    │  $ sudo usermod -aG docker $USER                                    │
+    └─────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  DOCUMENTAÇÃO COMPLETA                                                    │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    Para mais informações, consulte:
+
+    ✅ README.md                - Documentação completa
+    ✅ QUICKSTART.md            - Guia de 3 passos
+    ✅ PRIMEIRA_EXECUCAO.md     - Guia detalhado
+    ✅ DOCKERHUB.md             - Publicar imagens
+    ✅ ESTRUTURA.md             - Estrutura completa
+    ✅ RESUMO.md                - Resumo visual
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PRÓXIMOS PASSOS                                                          │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    1. ✅ Iniciar o ambiente: ./start.sh
+    2. ✅ Acessar http://localhost:8080
+    3. ✅ Explorar exemplos
+    4. ✅ Começar a desenvolver!
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║  🎉 AMBIENTE PRONTO PARA USO!                                            ║
+║                                                                           ║
+║  Acesse: http://localhost:8080                                           ║
+║  phpMyAdmin: http://localhost:8081                                       ║
+║                                                                           ║
+║  Desenvolvido com ❤️ usando Docker                                       ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
